@@ -248,6 +248,17 @@ export default function HomePage() {
             />
           </div>
 
+          <Link href="/quiz/pathology" className="block animate-slide-up-3">
+            <FeatureCard
+              icon={<BookOpen className="h-7 w-7 text-white" />}
+              title="病理学"
+              description="中間試験の問題集で復習"
+              action="問題集を選ぶ"
+              variant="accent"
+              badge={`${questions.filter((q) => q.category === "病理学（1年生）").length}問`}
+            />
+          </Link>
+
           {/* 生理学（1年生） */}
           <div onClick={handleStartPhysiology} className="block animate-slide-up-3 cursor-pointer">
             <FeatureCard

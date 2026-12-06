@@ -3,10 +3,12 @@ import { physiologyQuestions } from "./physiology";
 import { careEnvironmentQuestions } from "./care-environment";
 import { mentalHealthQuestions } from "./mental-health";
 import { anatomyFinalQuestions } from "./anatomy-final";
+import { pathologyMidtermQuestions } from "./pathology-midterm";
 
 // カテゴリ一覧
 export const questionCategories = [
   "解剖学（1年生）",
+  "病理学（1年生）",
   "生理学（1年生）",
   "療養環境（1年生）",
   "精神保健（1年生）",
@@ -26,9 +28,9 @@ export const questionCategories = [
 
 // 学年別カテゴリマッピング
 export const gradeCategories: Record<StudentGrade, readonly string[]> = {
-  1: ["解剖学（1年生）", "生理学（1年生）", "療養環境（1年生）", "精神保健（1年生）", "人体の構造と機能", "基礎看護学", "必修問題"],
-  2: ["解剖学（1年生）", "生理学（1年生）", "療養環境（1年生）", "精神保健（1年生）", "人体の構造と機能", "疾病の成り立ち", "健康支援と社会保障", "基礎看護学", "必修問題"],
-  3: ["解剖学（1年生）", "生理学（1年生）", "療養環境（1年生）", "精神保健（1年生）", "人体の構造と機能", "疾病の成り立ち", "健康支援と社会保障", "基礎看護学", "成人看護学", "老年看護学", "小児看護学", "母性看護学", "必修問題"],
+  1: ["解剖学（1年生）", "病理学（1年生）", "生理学（1年生）", "療養環境（1年生）", "精神保健（1年生）", "人体の構造と機能", "基礎看護学", "必修問題"],
+  2: ["解剖学（1年生）", "病理学（1年生）", "生理学（1年生）", "療養環境（1年生）", "精神保健（1年生）", "人体の構造と機能", "疾病の成り立ち", "健康支援と社会保障", "基礎看護学", "必修問題"],
+  3: ["解剖学（1年生）", "病理学（1年生）", "生理学（1年生）", "療養環境（1年生）", "精神保健（1年生）", "人体の構造と機能", "疾病の成り立ち", "健康支援と社会保障", "基礎看護学", "成人看護学", "老年看護学", "小児看護学", "母性看護学", "必修問題"],
   4: questionCategories, // 全カテゴリ
 };
 
@@ -1526,6 +1528,7 @@ export const questions: Question[] = [
   // 生理学（前半）認定試験・全70問
   // ========================================
   ...anatomyFinalQuestions,
+  ...pathologyMidtermQuestions,
   ...physiologyQuestions,
 
   // ========================================
