@@ -36,16 +36,19 @@ import {
   Bone,
   HeartPulse,
   BedDouble,
+  Wind,
 } from "lucide-react";
 import { TOTAL_TERMS } from "@/data/glossary";
 import { questions } from "@/data/questions";
 import { physiologyQuestions } from "@/data/physiology";
 import { careEnvironmentQuestions } from "@/data/care-environment";
 import { mentalHealthQuestions } from "@/data/mental-health";
+import { respiratoryQuestions } from "@/data/respiratory";
 
 const physiologyCount = physiologyQuestions.length;
 const careEnvironmentCount = careEnvironmentQuestions.length;
 const mentalHealthCount = mentalHealthQuestions.length;
+const respiratoryCount = respiratoryQuestions.length;
 
 const moodOptions: { value: Mood; emoji: string; label: string }[] = [
   { value: "great", emoji: "😊", label: "とてもいい" },
@@ -83,6 +86,12 @@ export default function HomePage() {
   // 精神保健（1年生）だけを出題順ランダムで開始
   const handleStartMentalHealth = () => {
     startQuizSession(["精神保健（1年生）"], 0, "category");
+    router.push("/quiz/session");
+  };
+
+  // 呼吸器（国試過去問）だけを出題順ランダムで開始
+  const handleStartRespiratory = () => {
+    startQuizSession(["呼吸器（国試過去問）"], 0, "category");
     router.push("/quiz/session");
   };
 
@@ -292,6 +301,18 @@ export default function HomePage() {
               action="始める"
               variant="primary"
               badge={`${mentalHealthCount}問`}
+            />
+          </div>
+
+          {/* 呼吸器（国試過去問） */}
+          <div onClick={handleStartRespiratory} className="block animate-slide-up-3 cursor-pointer">
+            <FeatureCard
+              icon={<Wind className="h-7 w-7 text-white" />}
+              title="呼吸器（国試過去問）"
+              description="呼吸器の国試過去問108問に挑戦（順番・選択肢はランダム）"
+              action="始める"
+              variant="secondary"
+              badge={`${respiratoryCount}問`}
             />
           </div>
 

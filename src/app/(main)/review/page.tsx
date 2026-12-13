@@ -6,6 +6,7 @@ import { useWeakQuestions } from "@/hooks/useApi";
 import { getQuestionById } from "@/data/questions";
 import { advanceReviewQueue } from "@/lib/review-queue";
 import { Button } from "@/components/ui/button";
+import { QuestionImage } from "@/components/ui/question-image";
 import { Brain, Loader2, List } from "lucide-react";
 import { cn } from "@/lib/utils";
 import type { LocalWeakQuestion } from "@/lib/local-db";
@@ -119,6 +120,7 @@ export default function ReviewPage() {
         <section className="rounded-2xl bg-white border border-neutral-100 p-5 shadow-card">
           <p className="text-xs text-primary-600 mb-3">{question.category}</p>
           <h2 className="text-lg font-medium text-neutral-900 mb-5 leading-relaxed">{question.text}</h2>
+          <QuestionImage src={question.image} className="mb-5" />
           <div className="space-y-3">
             {question.options?.map((option, index) => (
               <button key={`${question.id}-${index}`} disabled={saving || !!result} onClick={() => selectAnswer(index)} className={cn(

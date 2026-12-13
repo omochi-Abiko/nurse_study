@@ -7,6 +7,7 @@ import { useQuizAnswer, useWeakQuestions } from "@/hooks/useApi";
 import { getQuestionById } from "@/data/questions";
 import { Question } from "@/types";
 import { Button } from "@/components/ui/button";
+import { QuestionImage } from "@/components/ui/question-image";
 import { AddToReviewButton } from "@/components/ui/add-to-review-button";
 import { ProgressBar } from "@/components/ui/progress";
 import { VoiceControl, VoiceSettingsSheet } from "@/components/ui/voice-control";
@@ -362,10 +363,11 @@ export default function QuizSessionPage() {
             </div>
 
             {/* 問題文 */}
-<div className="quiz-prompt flex-1 flex items-center justify-center">
+<div className="quiz-prompt flex-1 flex flex-col items-center justify-center gap-4">
               <p className="text-xl font-medium text-neutral-900 text-center leading-relaxed">
                 {currentQuestion.text}
               </p>
+              <QuestionImage src={currentQuestion.image} />
             </div>
 
             {/* 選択肢（ランダムに並べ替え済み） */}

@@ -10,6 +10,7 @@ export interface Question {
   // 出典情報
   source?: string; // 出典（例: "第112回看護師国家試験"）
   examYear?: number; // 出題年度
+  image?: string; // 図の画像パス（public/ からの絶対パス）
   // Phase 2: 国試出題傾向
   examFrequency?: number; // 過去5年の出題回数
   lastExamYear?: number;  // 最後に出題された年

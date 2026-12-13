@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useAppStore } from "@/store";
 import { getQuestionsByIds } from "@/data/questions";
 import { Button } from "@/components/ui/button";
+import { QuestionImage } from "@/components/ui/question-image";
 import { AddToReviewButton } from "@/components/ui/add-to-review-button";
 import { ProgressDots } from "@/components/ui/progress";
 import { VoiceControl, VoiceSettingsSheet } from "@/components/ui/voice-control";
@@ -277,10 +278,11 @@ export default function QuizPage() {
         {quizState === "question" ? (
           <>
             {/* 問題文 */}
-<div className="quiz-prompt flex-1 flex items-center justify-center">
+<div className="quiz-prompt flex-1 flex flex-col items-center justify-center gap-4">
               <p className="text-xl font-medium text-neutral-900 text-center leading-relaxed">
                 {currentQuestion.text}
               </p>
+              <QuestionImage src={currentQuestion.image} />
             </div>
 
             {/* 選択肢 */}
